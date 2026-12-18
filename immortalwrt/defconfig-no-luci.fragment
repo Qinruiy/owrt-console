@@ -1,0 +1,48 @@
+# =====================================================================
+# ImmortalWRT Zero-LuCI + OWRT Console (.config fragment)
+# Usage:
+#   1. Copy/symlink project root to package/owrt-ui/src/ (or adjust Makefile)
+#   2. Append this fragment to .config and run `make defconfig`
+# =====================================================================
+
+# --- Disable all LuCI & uWSGI components ---
+# CONFIG_PACKAGE_luci is not set
+# CONFIG_PACKAGE_luci-light is not set
+# CONFIG_PACKAGE_luci-ssl is not set
+# CONFIG_PACKAGE_luci-ssl-nginx is not set
+# CONFIG_PACKAGE_luci-nginx is not set
+# CONFIG_PACKAGE_luci-base is not set
+# CONFIG_PACKAGE_luci-compat is not set
+# CONFIG_PACKAGE_luci-lua-runtime is not set
+# CONFIG_PACKAGE_luci-mod-admin-full is not set
+# CONFIG_PACKAGE_luci-mod-status is not set
+# CONFIG_PACKAGE_luci-mod-network is not set
+# CONFIG_PACKAGE_luci-mod-system is not set
+# CONFIG_PACKAGE_rpcd-mod-luci is not set
+# CONFIG_PACKAGE_rpcd-mod-rrdns is not set
+# CONFIG_PACKAGE_nginx-mod-luci is not set
+# CONFIG_PACKAGE_uwsgi is not set
+# CONFIG_PACKAGE_uwsgi-luci-support is not set
+
+# --- Core rpcd + ucode runtime for OWRT Console ---
+CONFIG_PACKAGE_ubus=y
+CONFIG_PACKAGE_ubusd=y
+CONFIG_PACKAGE_rpcd=y
+CONFIG_PACKAGE_rpcd-mod-iwinfo=y
+CONFIG_PACKAGE_rpcd-mod-ucode=y
+CONFIG_PACKAGE_ucode=y
+CONFIG_PACKAGE_ucode-mod-fs=y
+CONFIG_PACKAGE_ucode-mod-ubus=y
+CONFIG_PACKAGE_ucode-mod-socket=y
+CONFIG_PACKAGE_owrt-ui=y
+
+# --- Web + /ubus Gateway (choose ONE of the two blocks below) ---
+# Option A: Nginx + ubus (matches current router setup, HTTP/HTTPS)
+CONFIG_PACKAGE_nginx-ssl=y
+CONFIG_PACKAGE_nginx-mod-ubus=y
+
+# Option B: Minimal uhttpd + ubus (~2-3 MB RAM)
+# CONFIG_PACKAGE_uhttpd=y
+# CONFIG_PACKAGE_uhttpd-mod-ubus=y
+# CONFIG_PACKAGE_nginx-ssl is not set
+# CONFIG_PACKAGE_nginx-mod-ubus is not set

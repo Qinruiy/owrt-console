@@ -1,0 +1,106 @@
+@font-face {
+  font-family: "Geist";
+  src: url("/owrt-ui/fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/owrt-ui/fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-sans: "Geist", -apple-system, "PingFang TC", "PingFang SC", sans-serif;
+  --font-mono: "Geist Mono", "Geist", monospace;
+
+  --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  /* 4px integer spacing scale */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+
+  /* Radii strictly within 8px - 40px */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-modal: 32px;
+
+  --z-base: 1;
+  --z-nav: 30;
+  --z-menu: 35;
+  --z-modal: 40;
+  --z-toast: 50;
+}
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-canvas: #FFFFFF;
+  --bg-surface: #F5F5F7;
+  --bg-surface-hover: #EBEBF0;
+  --bg-nav: rgba(255, 255, 255, 0.94);
+
+  --text-primary: #181818;
+  --text-secondary: #6A6A6A;
+
+  --accent: #0071E3;
+  --accent-hover: #0077ED;
+  --accent-fg: #FFFFFF;
+  --accent-tint: rgba(0, 113, 227, 0.1);
+
+  --border-subtle: #E5E5EA;
+  --switch-track: #D2D2D7;
+  --chart-secondary: #A1A1A6;
+
+  --btn-neutral-bg: #FFFFFF;
+  --btn-neutral-hover: #EBEBF0;
+  --btn-dark-bg: #181818;
+  --btn-dark-fg: #FFFFFF;
+
+  --modal-backdrop: rgba(24, 24, 24, 0.32);
+  --terminal-bg: #F5F5F7;
+  --terminal-fg: #181818;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #0D0D0F;
+  --bg-surface: #17171A;
+  --bg-surface-hover: #222226;
+  --bg-nav: rgba(13, 13, 15, 0.94);
+
+  --text-primary: #F5F5F7;
+  --text-secondary: #8E8E93;
+
+  --accent: #2997FF;
+  --accent-hover: #40A3FF;
+  --accent-fg: #0D0D0F;
+  --accent-tint: rgba(41, 151, 255, 0.14);
+
+  --border-subtle: #2C2C30;
+  --switch-track: #3A3A3E;
+  --chart-secondary: #6E6E73;
+
+  --btn-neutral-bg: #222226;
+  --btn-neutral-hover: #2C2C32;
+  --btn-dark-bg: #F5F5F7;
+  --btn-dark-fg: #181818;
+
+  --modal-backdrop: rgba(0, 0, 0, 0.56);
+  --terminal-bg: #17171A;
+  --terminal-fg: #F5F5F7;
+}

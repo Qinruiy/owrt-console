@@ -1,0 +1,97 @@
+name: Build Zero-LuCI ImmortalWRT (JDCloud RE-CS-02)
+
+on:
+  schedule:
+    - cron: '0 20 * * 0'
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'VIKINGYFY/immortalwrt branch'
+        required: true
+        default: 'owrt'
+      build_mode:
+        description: 'Build mode'
+        required: true
+        default: 'full'
+        type: choice
+        options:
+          - full
+          - package-only
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Maximize runner disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h
+
+      - name: Install OpenWrt build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            ack antlr3 asciidoc autoconf automake autopoint binutils bison build-essential \
+            bzip2 ccache clang cmake cpio curl device-tree-compiler ecj fastjar flex gawk \
+            gcc-multilib g++-multilib gettext git gperf haveged help2man intltool lib32gcc-s1 \
+            libc6-dev-i386 libelf-dev libglib2.0-dev libgmp3-dev libltdl-dev libmpc-dev \
+            libmpfr-dev libncurses-dev libpython3-dev libreadline-dev libssl-dev libtool \
+            libyaml-dev libz-dev lrzsz msmtp nano ninja-build p7zip p7zip-full patch pkgconf \
+            python3 python3-pip python3-ply python3-docutils python3-pyelftools qemu-utils \
+            re2c rsync scons squashfs-tools subversion swig texinfo uglifyjs upx-ucl unzip \
+            vim wget xmlto xxd zlib1g-dev zstd
+
+      - name: Checkout OWRT Console workspace
+        uses: actions/checkout@v4
+        with:
+          path: owrt-console
+
+      - name: Clone VIKINGYFY/immortalwrt
+        run: |
+          git clone --depth 1 -b "${{ inputs.branch || 'owrt' }}" https://github.com/VIKINGYFY/immortalwrt.git immortalwrt
+
+      - name: Restore dl cache
+        uses: actions/cache@v4
+        with:
+          path: immortalwrt/dl
+          key: owrt-dl-${{ inputs.branch || 'owrt' }}-${{ hashFiles('owrt-console/immortalwrt/defconfig-jdcloud-re-cs-02.config') }}
+          restore-keys: |
+            owrt-dl-${{ inputs.branch || 'owrt' }}-
+
+      - name: Prepare Zero-LuCI tree & verify defconfig
+        run: |
+          bash owrt-console/immortalwrt/prepare-tree.sh immortalwrt
+
+      - name: Download sources
+        working-directory: immortalwrt
+        run: |
+          make download -j8
+          find dl -size -1024c -exec ls -l {} \;
+
+      - name: Compile firmware or packages
+        working-directory: immortalwrt
+        run: |
+          if [ "${{ inputs.build_mode || 'full' }}" = "package-only" ]; then
+            make tools/install -j$(nproc)
+            make toolchain/install -j$(nproc)
+            make package/owrt-ui/compile -j$(nproc) V=s
+            make package/emortal/athena-led/compile -j$(nproc) V=s
+          else
+            make -j$(nproc) || make -j1 V=s
+          fi
+
+      - name: Collect artifacts
+        run: |
+          mkdir -p artifacts
+          cp -av immortalwrt/.config artifacts/resolved.config
+          cp -av immortalwrt/bin/targets/qualcommax/ipq60xx/*jdcloud_re-cs-02* artifacts/ 2>/dev/null || true
+          find immortalwrt/bin -type f \( -name "*owrt-ui*" -o -name "*athena-led*" \) -exec cp -av {} artifacts/ \; 2>/dev/null || true
+          ls -lh artifacts/
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: jdcloud-re-cs-02-zero-luci-${{ inputs.branch || 'owrt' }}
+          path: artifacts/
+          retention-days: 14

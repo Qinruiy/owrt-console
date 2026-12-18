@@ -1,0 +1,25 @@
+{
+  "name": "OWRT Console",
+  "short_name": "OWRT",
+  "description": "現代化 OpenWrt / ImmortalWRT H5 控制台",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#06070A",
+  "theme_color": "#06070A",
+  "icons": [
+    {
+      "src": "/owrt-ui/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/owrt-ui/icons/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

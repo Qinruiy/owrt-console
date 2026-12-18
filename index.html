@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="OWRT" />
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0D0D0F" media="(prefers-color-scheme: dark)" />
+  <title>OWRT</title>
+  <link rel="manifest" href="/owrt-ui/manifest.webmanifest" />
+  <link rel="icon" href="/owrt-ui/icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/owrt-ui/icons/icon.svg" />
+  <link rel="preload" href="/owrt-ui/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/owrt-ui/css/tokens.css" />
+  <link rel="stylesheet" href="/owrt-ui/css/base.css" />
+  <link rel="stylesheet" href="/owrt-ui/css/components.css" />
+  <script>
+    (function () {
+      try {
+        var pref = localStorage.getItem('owrt_theme') || 'light';
+        var actual = pref === 'auto'
+          ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+          : (pref === 'dark' ? 'dark' : 'light');
+        document.documentElement.dataset.theme = actual;
+        document.documentElement.dataset.themePref = pref;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <div class="boot-splash">
+      <div class="boot-spinner"></div>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-stack" aria-live="polite"></div>
+
+  <script type="module" src="/owrt-ui/js/app.js"></script>
+</body>
+</html>

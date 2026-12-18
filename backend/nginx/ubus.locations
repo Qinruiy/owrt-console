@@ -1,0 +1,5 @@
+location /ubus {
+	ubus_interpreter;
+	ubus_socket_path /var/run/ubus/ubus.sock;
+	ubus_parallel_req 4;
+}

@@ -1,0 +1,19 @@
+#!/bin/sh
+if [ -f /etc/ssh/sshd_config ]; then
+	mkdir -p /etc/ssh/sshd_config.d
+	cat > /etc/ssh/sshd_config.d/10-owrt-auth.conf <<'EOF'
+PermitRootLogin yes
+PasswordAuthentication yes
+KbdInteractiveAuthentication yes
+EOF
+
+	if ! grep -q '^Include /etc/ssh/sshd_config\.d/\*\.conf' /etc/ssh/sshd_config; then
+		{
+			echo 'Include /etc/ssh/sshd_config.d/*.conf'
+			cat /etc/ssh/sshd_config
+		} > /tmp/sshd_config.owrt && mv /tmp/sshd_config.owrt /etc/ssh/sshd_config
+	fi
+
+	/etc/init.d/sshd restart 2>/dev/null || true
+fi
+exit 0

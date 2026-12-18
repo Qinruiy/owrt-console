@@ -1,0 +1,22 @@
+#!/bin/sh /etc/rc.common
+
+START=95
+STOP=10
+
+FORWARDS_NFT="/etc/owrt/forwards.nft"
+
+start() {
+	if [ -s "$FORWARDS_NFT" ] && [ -x /usr/sbin/nft ]; then
+		/usr/sbin/nft -f "$FORWARDS_NFT" 2>/dev/null || true
+	fi
+}
+
+reload() {
+	start
+}
+
+stop() {
+	if [ -x /usr/sbin/nft ]; then
+		/usr/sbin/nft delete table inet owrt_nat 2>/dev/null || true
+	fi
+}

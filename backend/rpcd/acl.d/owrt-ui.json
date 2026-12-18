@@ -1,0 +1,48 @@
+{
+	"owrt-ui": {
+		"description": "Zero-LuCI / Zero-UCI control plane for OWRT Console",
+		"read": {
+			"ubus": {
+				"session": [ "access", "login" ],
+				"system": [ "board", "info" ],
+				"log": [ "read" ],
+				"rc": [ "list" ],
+				"network": [ "get_proto_handlers" ],
+				"network.interface": [ "dump", "status" ],
+				"network.interface.*": [ "status" ],
+				"network.device": [ "status" ],
+				"network.wireless": [ "status" ],
+				"iwinfo": [ "info", "assoclist", "scan", "freqlist", "txpowerlist" ],
+				"owrt.sys": [ "overview", "processes", "conntrack", "auth_status" ],
+				"owrt.net": [ "clients", "leases_list", "wifi_list", "forwards_list", "diag" ],
+				"owrt.svc": [ "led_get", "mosdns_status", "mosdns_log", "upnp_list" ],
+				"owrt.docker": [ "containers", "container_logs", "images" ],
+				"concord": [ "status", "proxy_action", "conn_list", "log_tail" ]
+			}
+		},
+		"write": {
+			"ubus": {
+				"system": [ "reboot" ],
+				"rc": [ "init" ],
+				"network": [ "reload" ],
+				"network.interface.*": [ "up", "down", "renew", "restart" ],
+				"network.wireless": [ "up", "down", "reconf" ],
+				"hostapd.*": [ "del_client" ],
+				"owrt.sys": [ "set_password" ],
+				"owrt.net": [
+					"wol",
+					"lease_set", "lease_delete",
+					"wifi_set", "wifi_toggle",
+					"forward_set", "forward_toggle", "forward_delete"
+				],
+				"owrt.svc": [
+					"led_set", "led_toggle",
+					"mosdns_flush", "mosdns_clean_log",
+					"upnp_delete"
+				],
+				"owrt.docker": [ "container_action" ],
+				"concord": [ "proxy_action", "conn_close", "service" ]
+			}
+		}
+	}
+}
